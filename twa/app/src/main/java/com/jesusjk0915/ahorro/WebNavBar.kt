@@ -41,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -139,8 +138,7 @@ fun WebNavBar(settings: Settings, tab: Int, onTab: (Int) -> Unit) {
 
     val labels = listOf("Metas", "Historial", "Logros", "Ajustes")
     val iconSize = if (settings.hideDockLabels) 28.dp else 20.dp
-    // El difuminado sigue el slider de transparencia del cristal.
-    val glassBlur = (6 + settings.glassTransparency * 18 / 100).dp
+    // La niebla sigue el slider de transparencia del cristal (sin blur).
     val fogAlpha = 0.10f + settings.glassTransparency / 100f * 0.22f
 
     Box(
@@ -231,8 +229,7 @@ fun WebNavBar(settings: Settings, tab: Int, onTab: (Int) -> Unit) {
                     scaleY = s
                 },
         ) {
-            // Niebla del cristal: difumina los colores que atraviesan el dock.
-            // Usa blur de Compose (seguro; no captura el View root).
+            // Niebla del cristal: tinte que atraviesa el dock, sin blur.
             if (settings.glass && hs[tab] > 0.dp) {
                 Box(
                     modifier = Modifier
@@ -249,7 +246,6 @@ fun WebNavBar(settings: Settings, tab: Int, onTab: (Int) -> Unit) {
                             ),
                             RoundedCornerShape(50),
                         )
-                        .blur(glassBlur)
                         .clip(RoundedCornerShape(50)),
                 )
             }

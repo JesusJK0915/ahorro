@@ -10,8 +10,8 @@ android {
         applicationId "com.jesusjk0915.ahorro"
         minSdk 24
         targetSdk 36
-        versionCode 205300
-        versionName "2.5.3"
+        versionCode 205400
+        versionName "2.5.4"
 
         resValue "string", "appName", "Ahorros"
         resValue "string", "launcherName", "Ahorros"

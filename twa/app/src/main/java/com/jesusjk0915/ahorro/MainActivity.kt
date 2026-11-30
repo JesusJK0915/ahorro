@@ -357,7 +357,7 @@ private fun AppContent(
     val tabProgress = tabAnim.value
 
     // Fondo ambiental animado: manchas de Material You bien difuminadas.
-    // Le dan profundidad al cristal y algo de color que atravesar al blur.
+    // Le dan profundidad al cristal y color detrás del dock.
     val ambient = rememberInfiniteTransition(label = "ambient")
     val pulseA by ambient.animateFloat(
         initialValue = 0.86f,

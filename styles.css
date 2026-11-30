@@ -49,7 +49,6 @@
   --glass: 72;
   --glass-a: calc(92% - var(--glass) * 0.82%);
   --glass-sheet-a: calc(96% - var(--glass) * 0.62%);
-  --glass-blur: calc(6px + var(--glass) * 0.28px);
   --glass-sat: calc(110% + var(--glass) * 1.1%);
   --glass-hi: calc(var(--glass) * 0.55%);
   --glass-border: calc(8% + var(--glass) * 0.14%);
@@ -569,10 +568,10 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   padding: 7px;
   gap: 4px;
   border-radius: 999px;
-  /* Liquid Glass (iOS 26/27): refracción + reflejo + borde de lente */
+  /* Liquid Glass (iOS 26/27): reflejo + borde de lente, sin blur */
   background: color-mix(in srgb, var(--surface-container) var(--glass-a), transparent);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.08) contrast(1.05);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.08) contrast(1.05);
+  backdrop-filter: saturate(var(--glass-sat)) brightness(1.08) contrast(1.05);
+  -webkit-backdrop-filter: saturate(var(--glass-sat)) brightness(1.08) contrast(1.05);
   border: 1px solid color-mix(in srgb, var(--on-surface) var(--glass-border), transparent);
   box-shadow:
     0 16px 48px rgba(0, 0, 0, .20),
@@ -695,8 +694,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   border-radius: 30px 30px 0 0;
   /* El sheet también es cristal, pero con un mínimo de opacidad para leer mejor. */
   background: color-mix(in srgb, var(--surface-container-high) var(--glass-sheet-a), transparent);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.06);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.06);
+  backdrop-filter: saturate(var(--glass-sat)) brightness(1.06);
+  -webkit-backdrop-filter: saturate(var(--glass-sat)) brightness(1.06);
   border: 1px solid color-mix(in srgb, var(--on-surface) var(--glass-border), transparent);
   border-bottom: 0;
   box-shadow:

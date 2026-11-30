@@ -1,5 +1,5 @@
 /* Cache-first para la app shell: funciona sin internet tras la primera visita. */
-const CACHE = "ahorros-v31";
+const CACHE = "ahorros-v32";
 const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
